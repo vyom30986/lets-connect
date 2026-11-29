@@ -140,13 +140,22 @@
     }
   }
   function wrapText(ctx, text, width) {
-    const lines = []; let line = '';
-    // Character-aware wrapping also supports long unbroken names and non-Latin scripts.
-    for (const char of Array.from(text)) {
-      if (ctx.measureText(line + char).width > width && line) { lines.push(line.trim()); line = char; }
-      else line += char;
+    // Wrap at spaces. Only a single word wider than the line is split by characters
+    // (very long names, scripts without spaces); lines.broken records that.
+    const lines = []; let line = '', broken = false;
+    for (const word of text.trim().split(/\s+/)) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= width) { line = test; continue; }
+      if (line) { lines.push(line); line = ''; }
+      if (ctx.measureText(word).width <= width) { line = word; continue; }
+      broken = true;
+      for (const char of Array.from(word)) {
+        if (ctx.measureText(line + char).width > width && line) { lines.push(line); line = char; }
+        else line += char;
+      }
     }
-    if (line) lines.push(line.trim());
+    if (line) lines.push(line);
+    lines.broken = broken;
     return lines;
   }
   function renderCard(snapshot) {
@@ -157,7 +166,9 @@
     ctx.textAlign = 'center'; ctx.fillStyle = '#71845b';
     ctx.font = '22px Arial'; ctx.fillText('A SCAN AWAY FROM HELLO', 600, 95);
     let size = 86, lines;
-    do { ctx.font = `${size}px Georgia`; lines = wrapText(ctx, snapshot.data.business, 1000); if (lines.length <= 2) break; size -= 2; } while (size >= 32);
+    // Shrink until the name fits on two lines without splitting a word; at the smallest size, accept a split.
+    do { ctx.font = `${size}px Georgia`; lines = wrapText(ctx, snapshot.data.business, 1000); if (lines.length <= 2 && !lines.broken) break; size -= 2; } while (size >= 32);
+    if (size < 32) { size = 32; ctx.font = `${size}px Georgia`; lines = wrapText(ctx, snapshot.data.business, 1000); }
     ctx.fillStyle = '#173d32';
     lines.forEach((line, index) => ctx.fillText(line, 600, 220 - (lines.length - 1) * size / 2 + index * (size + 8)));
     ctx.font = '27px Arial'; ctx.fillStyle = '#73816a'; ctx.fillText('Good conversations start here.', 600, 327);
