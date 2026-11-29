@@ -13,7 +13,7 @@ Use the deployed Vercel site for registrations. Run `npm start` for a static UI 
 
 Exports: print-ready business card (1200 × 1500 px) or QR only (1200 × 1200 px). The preview uses the same QR data as the export. Layout spacing is adapted for the large printable card. QR-only exports have no branding.
 
-The example uses Naam Dekho and `+91 6386609425`, interpreting the original number as an Indian business example. It does not verify the account or send any message. The form starts blank so businesses enter their own details.
+The example fills in Naam Dekho and the sample number `+91 98765 43210`, but its QR opens this site (`/#example`) instead of WhatsApp, and Copy/Test link stay off, so nobody is messaged by people trying the demo. It is never saved. The form starts blank so businesses enter their own details.
 
 ## Deploy
 

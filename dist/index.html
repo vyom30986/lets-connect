@@ -6,12 +6,27 @@
   <meta name="theme-color" content="#173d32">
   <meta name="description" content="Turn a quick scan into a conversation. Create and download a WhatsApp QR code for your business, with a ready-to-send inquiry and source tag.">
   <title>Let's Connect — A scan away from hello.</title>
+  <link rel="canonical" href="https://lets-connect-pi.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Let's Connect">
+  <meta property="og:url" content="https://lets-connect-pi.vercel.app/">
+  <meta property="og:title" content="Let's Connect — Your next customer, one scan from hello">
+  <meta property="og:description" content="Free WhatsApp QR codes for your business. No sign-up, ready to print.">
+  <meta property="og:image" content="https://lets-connect-pi.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Let's Connect: free WhatsApp QR codes for your business">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Let's Connect — Your next customer, one scan from hello">
+  <meta name="twitter:description" content="Free WhatsApp QR codes for your business. No sign-up, ready to print.">
+  <meta name="twitter:image" content="https://lets-connect-pi.vercel.app/og.png">
   <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="vendor/libphonenumber.js"></script>
-  <script defer src="core.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="core.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="site-header wrap">
@@ -31,7 +46,7 @@
         <div class="section-heading"><div><span class="step-label">01 / MAKE IT YOURS</span><h2>A little about your business.</h2></div><span class="mini-grid" aria-hidden="true">▦</span></div>
         <form id="qr-form" novalidate>
           <div class="field"><label for="business">Business name <span aria-hidden="true">*</span></label><input id="business" name="business" type="text" autocomplete="organization" placeholder="e.g. Naam Dekho" maxlength="60" required aria-describedby="business-error"><p class="error" id="business-error"></p></div>
-          <div class="field"><label for="phone">WhatsApp number <span aria-hidden="true">*</span></label><div class="phone-field"><span aria-hidden="true">↗</span><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 63866 09425" maxlength="30" required aria-describedby="phone-hint phone-error"></div><p class="hint" id="phone-hint">Include + and your country code. Use a number on WhatsApp.</p><p class="error" id="phone-error"></p></div>
+          <div class="field"><label for="phone">WhatsApp number <span aria-hidden="true">*</span></label><div class="phone-field"><span aria-hidden="true">↗</span><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="30" required aria-describedby="phone-hint phone-error"></div><p class="hint" id="phone-hint">Include + and your country code. Use a number on WhatsApp.</p><p class="error" id="phone-error"></p></div>
           <div class="field source-field"><label for="source">Where will this QR live?</label><input id="source" name="source" type="text" value="Packaging" maxlength="40" aria-describedby="source-hint source-error"><p class="hint" id="source-hint">Added to the message as a source tag. No scan tracking.</p><p class="error" id="source-error"></p><div class="source-options" aria-label="Source suggestions"><button type="button" data-source="Packaging" class="selected" aria-pressed="true">Packaging</button><button type="button" data-source="Store counter" aria-pressed="false">Store counter</button><button type="button" data-source="Business card" aria-pressed="false">Business card</button></div></div>
           <details class="message-settings"><summary>Personalize the inquiry <span>Optional</span></summary><div class="field"><label for="inquiry">Customer’s prefilled message</label><textarea id="inquiry" name="inquiry" rows="3" maxlength="180" placeholder="Hi Naam Dekho! I'd like to know more about your products and services." aria-describedby="inquiry-hint inquiry-error"></textarea><p class="hint" id="inquiry-hint">Leave blank for a friendly inquiry with your business name.</p><p class="error" id="inquiry-error"></p></div></details>
           <p class="registration-notice">By generating a QR, you agree to share your business name, WhatsApp number, source tag, and creation time with the Let’s Connect operator, who saves them in a private Google Sheet. Your custom inquiry stays in your browser.</p>
@@ -63,10 +78,10 @@
 
     <section class="message-preview" aria-labelledby="message-heading"><div class="message-label"><span class="bubble-icon" aria-hidden="true">↗</span><div><h2 id="message-heading">A hello, already written.</h2><p>What your customer sees in WhatsApp</p></div></div><div class="message-bubble"><p id="message-text">Hi Your business! I'd like to know more about your products and services.</p><p id="message-source">[Source: Packaging]</p></div><p class="send-notice"><strong>They’re in control.</strong> The message is prefilled, never sent automatically. Your customer must tap <strong>Send</strong> in WhatsApp.</p></section>
 
-    <section id="how-it-works" class="how-it-works" aria-labelledby="how-title"><div class="how-title"><span class="step-label">FROM PRINT TO CONVERSATION</span><h2 id="how-title">Out in the world.<br>Into your inbox.</h2></div><div class="how-step"><span>01</span><h3>Make it yours</h3><p>Add your name, WhatsApp number, and a source for your QR.</p></div><div class="how-step"><span>02</span><h3>Put it out there</h3><p>Download your PNG. Add it to packaging, menus, or your counter.</p></div><div class="how-step"><span>03</span><h3>Let them say hello</h3><p>Customers scan, review the inquiry, and tap Send in WhatsApp.</p></div></section>
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-title"><div class="how-title"><span class="step-label">FROM PRINT TO CONVERSATION</span><h2 id="how-title">Out in the world.<br> Into your inbox.</h2></div><div class="how-step"><span>01</span><h3>Make it yours</h3><p>Add your name, WhatsApp number, and a source for your QR.</p></div><div class="how-step"><span>02</span><h3>Put it out there</h3><p>Download your PNG. Add it to packaging, menus, or your counter.</p></div><div class="how-step"><span>03</span><h3>Let them say hello</h3><p>Customers scan, review the inquiry, and tap Send in WhatsApp.</p></div></section>
     <div class="privacy-note"><span aria-hidden="true">◇</span><p>QR images are created in your browser. Business registrations are saved privately; scans and WhatsApp messages are not tracked.<br>Your phone number and inquiry are included in the QR. Customers must tap Send in WhatsApp.</p></div>
   </main>
-  <footer class="wrap"><span class="footer-brand">let’s connect.</span><span>A little less friction. A lot more hello.</span><a href="https://faq.whatsapp.com/5913398998672934" target="_blank" rel="noopener noreferrer">About WhatsApp links ↗</a><small>Independent tool. Not affiliated with WhatsApp or Meta.</small></footer>
+  <footer class="wrap"><span class="footer-brand">let’s connect.</span><span>A little less friction. A lot more hello.</span><nav class="footer-links" aria-label="Footer"><a href="privacy.html">Privacy</a><a href="mailto:beyondquantumtechnologies@gmail.com?subject=Let%E2%80%99s%20Connect">Contact</a><a href="https://faq.whatsapp.com/5913398998672934" target="_blank" rel="noopener noreferrer">About WhatsApp links ↗</a></nav><small>A Beyond Quantum Technologies product. Independent tool. Not affiliated with WhatsApp or Meta.</small></footer>
   <noscript><p class="noscript">Please enable JavaScript to generate your QR code. All generation happens in your browser.</p></noscript>
 </body>
 </html>

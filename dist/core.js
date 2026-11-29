@@ -12,7 +12,7 @@
     if (data.business.length > limits.business) errors.business = 'Keep your business name to 60 characters.';
     if (/[\u0000-\u001f\u007f]/.test(data.business)) errors.business = 'Use a single line for your business name.';
     if (!data.phone) errors.phone = 'Enter your WhatsApp number, including + and country code.';
-    else if (!/^\+[1-9][\d ()-]*$/.test(data.phone)) errors.phone = 'Start with + and a country code, for example +91 63866 09425. No letters or extensions.';
+    else if (!/^\+[1-9][\d ()-]*$/.test(data.phone)) errors.phone = 'Start with + and a country code, for example +91 98765 43210. No letters or extensions.';
     else {
       const digits = data.phone.replace(/\D/g, '');
       const parsed = phoneLibrary.parsePhoneNumberFromString('+' + digits, { extract: false });

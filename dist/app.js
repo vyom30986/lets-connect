@@ -81,7 +81,8 @@
       return;
     }
     try {
-      const url = ConnectCore.buildLink(data);
+      // The example opens this site instead of a real WhatsApp chat, so nobody gets messaged by people trying the demo.
+      const url = demo ? location.origin + '/#example' : ConnectCore.buildLink(data);
       const qr = qrcode(0, 'M');
       // The entire URL is ASCII: encodeURIComponent preserves non-Latin messages.
       qr.addData(url, 'Byte'); qr.make();
@@ -126,8 +127,9 @@
       $('qr-canvas').setAttribute('aria-label', `WhatsApp QR code for ${data.business}`);
       $('card-business').textContent = data.business;
       $('preview-status').textContent = 'Ready to share';
-      $('form-status').textContent = demo ? 'Example generated for Naam Dekho (+91). This demo is not saved. Replace these details before sharing.' : 'Business details saved. Your QR is ready—test a scan before printing.';
+      $('form-status').textContent = demo ? 'Sample QR: scanning it opens this site, not WhatsApp. Nothing is saved. Add your own details to make a real one.' : 'Business details saved. Your QR is ready—test a scan before printing.';
       enableActions(true);
+      if (demo) { $('copy').disabled = true; $('test-link').removeAttribute('href'); $('test-link').setAttribute('aria-disabled', 'true'); $('test-link').tabIndex = -1; }
       $('download-status').textContent = 'Choose your format and download your PNG.';
       refreshDraft();
     } catch (error) {
@@ -206,7 +208,7 @@
   fields.forEach(id => $(id).addEventListener('input', () => { $(id).removeAttribute('aria-invalid'); $(id + '-error').textContent = ''; invalidate(); }));
   document.querySelectorAll('[data-source]').forEach(button => button.addEventListener('click', () => { $('source').value = button.dataset.source; $('source').removeAttribute('aria-invalid'); $('source-error').textContent = ''; invalidate(); }));
   $('example').addEventListener('click', () => {
-    $('business').value = 'Naam Dekho'; $('phone').value = '+91 6386609425'; $('source').value = 'Packaging'; $('inquiry').value = '';
+    $('business').value = 'Naam Dekho'; $('phone').value = '+91 98765 43210'; $('source').value = 'Packaging'; $('inquiry').value = '';
     invalidate(); generate(null, true);
   });
   $('download').addEventListener('click', download);
